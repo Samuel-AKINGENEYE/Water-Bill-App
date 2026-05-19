@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroCarousel from './components/HeroCarousel';
+import StatsSection from './components/StatsSection';
+import HowItWorks from './components/HowItWorks';
 import ServicesSection from './components/ServicesSection';
+import CTASection from './components/CTASection';
 import Footer from './components/Footer';
 import Modal from './components/Modal';
 import LoginForm from './components/LoginForm';
@@ -15,17 +18,18 @@ function App() {
     setIsModalOpen(true);
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
+  const closeModal = () => setIsModalOpen(false);
 
   return (
     <div className="min-h-screen bg-softwhite text-darknavy">
       <Navbar openModal={openModal} />
-      <HeroCarousel />
 
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <main id="home">
+        <HeroCarousel />
+        <StatsSection />
+        <HowItWorks />
         <ServicesSection />
+        <CTASection openModal={openModal} />
       </main>
 
       <Footer />

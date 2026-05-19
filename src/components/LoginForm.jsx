@@ -163,7 +163,7 @@ export default function LoginForm({ view = 'login', onSwitchMode }) {
 
         <Field
           id="email"
-          label={isSignUp ? 'Email Address' : 'Email or Phone'}
+          label={isSignUp ? 'Email Address' : 'Email or Phone Number'}
           type="text"
           placeholder="you@example.com"
           icon={<IconMail />}
@@ -306,7 +306,7 @@ export default function LoginForm({ view = 'login', onSwitchMode }) {
       {/* ── Security footer ── */}
       <div className="mt-5 flex items-center justify-center gap-1.5 text-emerald-600">
         <IconShield />
-        <span className="text-[11px]">256-bit encrypted &amp; secure</span>
+        <span className="text-[11px]">Your data is protected with end-to-end encryption</span>
       </div>
 
     </div>
