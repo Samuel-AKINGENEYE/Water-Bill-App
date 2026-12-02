@@ -16,6 +16,30 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: #F8FAFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body, button, input, textarea, select {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #BAE6FD;
+  color: #0D1B2A;
+}
+
+button, a, input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid rgba(30, 136, 229, 0.28);
+  outline-offset: 3px;
 }
 
 * {
@@ -175,5 +199,21 @@ body {
   }
   .aqua-modal-exit {
     animation: modalExit 200ms ease-in forwards;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
