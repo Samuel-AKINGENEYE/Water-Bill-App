@@ -25,9 +25,9 @@ function App() {
       <Navbar openModal={openModal} />
 
       <main id="home">
-        <HeroCarousel />
+        <HeroCarousel openModal={openModal} />
         <StatsSection />
-        <HowItWorks />
+        <HowItWorks openModal={openModal} />
         <ServicesSection />
         <CTASection openModal={openModal} />
       </main>

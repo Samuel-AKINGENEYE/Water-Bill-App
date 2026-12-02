@@ -425,7 +425,7 @@ const slides = [
   },
 ];
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ openModal }) {
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -468,7 +468,7 @@ export default function HeroCarousel() {
               {slide.badge}
             </span>
 
-            <h1 className="mt-4 sm:mt-5 text-[1.85rem] leading-[1.15] font-black tracking-tight text-darknavy sm:text-4xl lg:text-[3.4rem] lg:leading-[1.1]">
+            <h1 className="mt-4 sm:mt-5 font-heading text-[1.85rem] leading-[1.15] font-extrabold tracking-tight text-darknavy sm:text-4xl lg:text-[3.4rem] lg:leading-[1.1]">
               {slide.title.split('\n').map((line, i, arr) => (
                 <span key={i}>
                   {line}
@@ -484,29 +484,38 @@ export default function HeroCarousel() {
             </p>
 
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-center justify-center lg:justify-start">
-              <button className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-blue-200 transition-all duration-200 hover:bg-blue-600 hover:shadow-xl hover:shadow-blue-300/50 hover:-translate-y-0.5 active:scale-95">
+              <button
+                type="button"
+                onClick={() => openModal && openModal('signup')}
+                className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-blue-200 transition-all duration-200 hover:bg-blue-600 hover:shadow-xl hover:shadow-blue-300/50 hover:-translate-y-0.5 active:scale-95"
+              >
                 {slide.cta}
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </button>
-              <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-200 bg-white/80 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-darknavy backdrop-blur-sm transition-all duration-200 hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-95">
+              <button
+                type="button"
+                onClick={() => document.querySelector('#how')?.scrollIntoView({ behavior: 'smooth' })}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-200 bg-white/80 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-darknavy backdrop-blur-sm transition-all duration-200 hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-95"
+              >
                 {slide.ctaSecondary}
               </button>
             </div>
 
-            {/* Trust pills */}
-            <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-5 justify-center lg:justify-start">
-              {[
-                { icon: '🔐', label: 'Bank-level security' },
-                { icon: '✅', label: 'Free to use' },
-                { icon: '⭐', label: '4.9★ rated' },
-              ].map(({ icon, label }) => (
-                <div key={label} className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500">
-                  <span>{icon}</span>
-                  {label}
-                </div>
-              ))}
+            {/* Human social proof */}
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <div className="flex -space-x-2" aria-hidden="true">
+                {['#38BDF8', '#60A5FA', '#A78BFA'].map((color, index) => (
+                  <span key={color} className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold text-white" style={{ backgroundColor: color }}>
+                    {['JM', 'AK', 'NO'][index]}
+                  </span>
+                ))}
+              </div>
+              <div className="text-left">
+                <div className="text-xs font-bold text-darknavy">Built for everyday use</div>
+                <div className="mt-0.5 text-[11px] text-slate-500">Simple, secure, and available 24/7</div>
+              </div>
             </div>
           </div>
 
